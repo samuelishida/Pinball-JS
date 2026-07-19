@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinball: Space Cadet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- Left column: game canvas -->
+    <div class="canvas-wrapper">
+      <canvas id="pinballCanvas" width="450" height="750"></canvas>
+    </div>
+
+    <!-- Right column: CRT-styled HUD -->
+    <aside class="hud-panel">
+      <header class="hud-header">
+        <h1>PINBALL</h1>
+        <h2>SPACE CADET</h2>
+      </header>
+
+      <!-- Rank display — large and prominent -->
+      <section class="hud-rank">
+        <label>RANK</label>
+        <div id="rankDisplay" class="rank-value">CADET</div>
+      </section>
+
+      <!-- Score display -->
+      <section class="hud-score">
+        <label>SCORE</label>
+        <div id="scoreDisplay" class="score-value">0</div>
+      </section>
+
+      <!-- Ball count indicators — circular lit/unlit dots -->
+      <section class="hud-balls">
+        <label>BALLS</label>
+        <div class="ball-indicators">
+          <span class="ball-dot lit" aria-label="Ball 1"></span>
+          <span class="ball-dot lit" aria-label="Ball 2"></span>
+          <span class="ball-dot lit" aria-label="Ball 3"></span>
+        </div>
+      </section>
+
+      <!-- Multiplier display -->
+      <section class="hud-multiplier">
+        <label>MULTIPLIER</label>
+        <div id="multiplierDisplay" class="multiplier-value">&times;1</div>
+      </section>
+
+      <!-- Mission log — scrolling text area -->
+      <section class="hud-mission">
+        <label>MISSION LOG</label>
+        <div id="missionLog" class="mission-log">
+          <p>> SYSTEM INITIALIZED</p>
+          <p>> AWAITING LAUNCH...</p>
+        </div>
+      </section>
+
+      <!-- Controls reference -->
+      <section class="hud-controls">
+        <label>CONTROLS</label>
+        <ul>
+          <li><kbd>Z</kbd> Left Flipper</li>
+          <li><kbd>X</kbd> Right Flipper</li>
+          <li><kbd>Space</kbd> Plunger</li>
+          <li><kbd>T</kbd> Tilt</li>
+        </ul>
+      </section>
+
+      <!-- Footer credit -->
+      <footer class="hud-footer">
+        <span>v1.0 &middot; HTML5 CANVAS</span>
+      </footer>
+    </aside>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

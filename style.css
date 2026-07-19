@@ -1,0 +1,336 @@
+/* ============================================================
+   Pinball: Space Cadet — Retro CRT / Neon Theme
+   ============================================================ */
+
+/* ---------- Custom properties (theming) ---------- */
+:root {
+  --neon-green: #39ff14;
+  --neon-cyan: #00fff7;
+  --neon-pink: #ff6ec7;
+  --neon-amber: #ffb000;
+
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121c;
+  --bg-tertiary: #1a1a2e;
+
+  --text-primary: #e0e0e0;
+  --text-dim: #666680;
+
+  --glow-green: 0 0 8px var(--neon-green), 0 0 20px var(--neon-green);
+  --glow-cyan: 0 0 8px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+  --glow-pink: 0 0 8px var(--neon-pink), 0 0 20px var(--neon-pink);
+
+  --font-mono: 'Consolas', 'Courier New', 'Liberation Mono', monospace;
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ---------- Main layout ---------- */
+.game-container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* ============================================================
+   CANVAS + SCANLINE OVERLAY
+   ============================================================ */
+.canvas-wrapper {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 0 12px var(--neon-cyan),
+    0 0 30px rgba(0, 255, 247, 0.35),
+    inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.canvas-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  z-index: 2;
+}
+
+canvas#pinballCanvas {
+  display: block;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 70%);
+  border: 2px solid var(--neon-cyan);
+  border-radius: 6px;
+}
+
+/* ============================================================
+   HUD PANEL
+   ============================================================ */
+.hud-panel {
+  width: 260px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--neon-green);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow:
+    0 0 15px rgba(57, 255, 20, 0.25),
+    inset 0 0 40px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* Scanline overlay on HUD too */
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 1px,
+    rgba(0, 0, 0, 0.08) 1px,
+    rgba(0, 0, 0, 0.08) 3px
+  );
+  border-radius: 8px;
+}
+
+/* ---------- Header ---------- */
+.hud-header {
+  text-align: center;
+  border-bottom: 1px solid var(--neon-green);
+  padding-bottom: 12px;
+}
+
+.hud-header h1 {
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
+  line-height: 1.1;
+}
+
+.hud-header h2 {
+  font-size: 14px;
+  letter-spacing: 8px;
+  color: var(--neon-green);
+  text-shadow: var(--glow-green);
+  margin-top: 4px;
+}
+
+/* ---------- Section labels ---------- */
+.hud-panel section > label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* ---------- Rank display (prominent & large) ---------- */
+.hud-rank {
+  text-align: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.rank-value {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: var(--neon-pink);
+  text-shadow: var(--glow-pink);
+  animation: rankPulse 3s ease-in-out infinite;
+}
+
+@keyframes rankPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* ---------- Score ---------- */
+.hud-score {
+  text-align: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.score-value {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--neon-green);
+  text-shadow: var(--glow-green);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Multiplier ---------- */
+.hud-multiplier {
+  text-align: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.multiplier-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--neon-amber);
+  text-shadow: 0 0 8px var(--neon-amber), 0 0 20px var(--neon-amber);
+}
+
+/* ---------- Ball indicators (circular lit/unlit dots) ---------- */
+.hud-balls {
+  text-align: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.ball-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.ball-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-cyan);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.ball-dot.lit {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 6px var(--neon-cyan), 0 0 14px var(--neon-cyan);
+}
+
+/* ---------- Mission log (scrolling text feel) ---------- */
+.hud-mission {
+  flex: 1;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.mission-log {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--neon-green);
+  text-shadow: 0 0 4px rgba(57, 255, 20, 0.4);
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-green) var(--bg-tertiary);
+}
+
+.mission-log p {
+  margin-bottom: 2px;
+  opacity: 0.85;
+}
+
+.mission-log p:last-child {
+  opacity: 1;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 4px rgba(0, 255, 247, 0.5);
+}
+
+/* Custom scrollbar */
+.mission-log::-webkit-scrollbar {
+  width: 4px;
+}
+.mission-log::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+.mission-log::-webkit-scrollbar-thumb {
+  background: var(--neon-green);
+  border-radius: 2px;
+}
+
+/* ---------- Controls reference ---------- */
+.hud-controls ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-controls li {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.hud-controls kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--neon-cyan);
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(0, 255, 247, 0.3);
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+/* ---------- Footer ---------- */
+.hud-footer {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  padding-top: 8px;
+}
+
+/* ============================================================
+   RESPONSIVE (mobile viewport, desktop-primary game)
+   ============================================================ */
+@media (max-width: 768px) {
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hud-panel {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  canvas#pinballCanvas {
+    width: 100%;
+    height: auto;
+    max-width: 450px;
+  }
+}
